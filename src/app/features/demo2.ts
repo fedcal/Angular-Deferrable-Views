@@ -10,6 +10,6 @@ import { Component } from '@angular/core';
   `,
   styles: ``
 })
-export class Demo2 {
+export default class Demo2 {
 
 }
