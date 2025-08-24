@@ -1,12 +1,16 @@
 import { Component } from '@angular/core';
+import {Box} from '../shared/box';
+import {Vspace} from '../shared/vspace';
 
 @Component({
   selector: 'app-demo1',
-  imports: [],
+  imports: [
+    Box,
+    Vspace
+  ],
   template: `
-    <p>
-      demo1 works!
-    </p>
+    <app-box/>
+    <app-vspace/>
   `,
   styles: ``
 })
