@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, signal} from '@angular/core';
 import {Box} from '../shared/box';
 import {Vspace} from '../shared/vspace';
 
@@ -9,11 +9,18 @@ import {Vspace} from '../shared/vspace';
     Vspace
   ],
   template: `
-    <app-box/>
+    <button class="btn" (click)="toggle()">{{isVisible()}}</button>
+
+    @defer (when isVisible()) {
+      <app-box />
+    }
     <app-vspace/>
   `,
   styles: ``
 })
 export default class Demo1 {
-
+  isVisible = signal(false)
+  toggle() {
+    this.isVisible.update(prev => !prev)
+  }
 }
